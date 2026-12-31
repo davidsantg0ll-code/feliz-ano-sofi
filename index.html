@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#170b2b">
+  <title>12 uvas, 12 deseos · Feliz año, Sofi</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --pink: #ff4caa;
+      --gold: #ffe39a;
+      --ink: #100b23;
+      --muted: #c7bfd8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      padding: 32px 18px;
+      color: #fff9ef;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, #b11b78 0, transparent 42%),
+        radial-gradient(ellipse at 8% 82%, #74144f 0, transparent 34%),
+        radial-gradient(ellipse at 92% 78%, #4e155e 0, transparent 35%),
+        #150b2a;
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+    }
+
+    body::before {
+      opacity: .38;
+      background-image:
+        radial-gradient(circle, #ffaad7 1px, transparent 2px),
+        radial-gradient(circle, #ffe5ab 1px, transparent 2px);
+      background-size: 83px 91px, 127px 119px;
+      background-position: 12px 18px, 56px 68px;
+    }
+
+    body::after {
+      opacity: .22;
+      background: radial-gradient(ellipse at 50% 46%, transparent 20%, #06030d 100%);
+    }
+
+    .page { width: min(100%, 560px); }
+
+    .brand {
+      margin: 0 0 18px;
+      color: #ffe6f4;
+      font: 700 .78rem/1.2 Arial, sans-serif;
+      letter-spacing: .3em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      min-height: 670px;
+      padding: 38px clamp(20px, 6vw, 44px) 34px;
+      border: 1px solid rgb(255 255 255 / 15%);
+      border-radius: 30px;
+      background:
+        radial-gradient(ellipse at 50% 4%, rgb(134 79 158 / 28%), transparent 53%),
+        linear-gradient(155deg, #17142f 0%, #11152f 58%, #18102c 100%);
+      box-shadow: 0 28px 90px rgb(0 0 0 / 45%), inset 0 1px rgb(255 255 255 / 10%);
+      text-align: center;
+    }
+
+    .card::before {
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgb(255 227 154 / 16%);
+      border-radius: 23px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 2px 0 10px;
+      color: var(--gold);
+      font-size: .78rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #fff1c8;
+      font-size: clamp(2rem, 8vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.03;
+      text-shadow: 0 0 24px rgb(255 227 154 / 20%);
+    }
+
+    .counter {
+      margin: 13px 0 0;
+      color: var(--muted);
+      font: 600 .78rem Arial, sans-serif;
+      letter-spacing: .17em;
+    }
+
+    .progress {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 14px 0 0;
+    }
+
+    .grape {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #50466a;
+      box-shadow: inset -2px -2px 3px rgb(0 0 0 / 25%);
+      cursor: pointer;
+      transition: transform .2s, background .2s, box-shadow .2s;
+    }
+
+    .grape:hover { transform: scale(1.35); }
+    .grape.active {
+      background: #ffe17b;
+      box-shadow: 0 0 12px #ffd86a;
+    }
+    .grape.eaten { background: #f064ad; }
+
+    .glass-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 275px;
+      margin: 5px auto -2px;
+    }
+
+    .glass-wrap::before,
+    .glass-wrap::after {
+      position: absolute;
+      color: #fff5c8;
+      content: "✦";
+      font-size: 20px;
+      text-shadow: 0 0 16px #fff2ad;
+      animation: twinkle 2.2s ease-in-out infinite alternate;
+    }
+
+    .glass-wrap::before { top: 44px; left: 13%; }
+    .glass-wrap::after { top: 78px; right: 14%; animation-delay: .9s; }
+
+    .glass {
+      position: relative;
+      width: 142px;
+      height: 205px;
+      filter: drop-shadow(0 0 30px rgb(255 208 107 / 19%));
+    }
+
+    .bowl {
+      position: absolute;
+      top: 8px;
+      left: 9px;
+      width: 124px;
+      height: 144px;
+      overflow: hidden;
+      border: 2px solid rgb(248 241 255 / 74%);
+      border-top: 3px solid rgb(255 255 255 / 84%);
+      border-radius: 9px 9px 58px 58px / 8px 8px 74px 74px;
+      background: linear-gradient(100deg, rgb(255 255 255 / 18%), transparent 27%, rgb(255 255 255 / 10%) 67%, transparent);
+      transform: perspective(120px) rotateX(-3deg);
+    }
+
+    .drink {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 72%;
+      background: linear-gradient(180deg, rgb(255 228 145 / 76%), rgb(218 141 50 / 51%));
+      clip-path: polygon(0 0, 100% 0, 90% 63%, 73% 87%, 50% 100%, 27% 87%, 10% 63%);
+    }
+
+    .drink::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 5px;
+      border-radius: 50%;
+      background: #fff0bd;
+      content: "";
+    }
+
+    .stem {
+      position: absolute;
+      top: 149px;
+      left: 68px;
+      width: 5px;
+      height: 42px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #fff, #b6a8ce);
+    }
+
+    .base {
+      position: absolute;
+      bottom: 0;
+      left: 39px;
+      width: 64px;
+      height: 8px;
+      border: 2px solid #eee6f3;
+      border-radius: 50%;
+      background: rgb(255 255 255 / 14%);
+    }
+
+    .message {
+      display: grid;
+      align-content: center;
+      min-height: 104px;
+      margin: 2px 0 18px;
+    }
+
+    .wish {
+      margin: 0;
+      color: #fff0cb;
+      font-size: clamp(1.65rem, 7vw, 2.55rem);
+      line-height: 1.12;
+      text-shadow: 0 0 24px rgb(255 226 166 / 20%);
+    }
+
+    .wish-note {
+      margin: 10px 0 0;
+      color: #c8bed4;
+      font: .88rem/1.5 Arial, sans-serif;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button.action {
+      min-height: 44px;
+      padding: 0 20px;
+      border: 1px solid rgb(255 255 255 / 20%);
+      border-radius: 999px;
+      color: #fff8e9;
+      background: rgb(255 255 255 / 6%);
+      font: 600 .88rem Arial, sans-serif;
+      cursor: pointer;
+      transition: transform .2s, filter .2s, background .2s;
+    }
+
+    button.action:hover { transform: translateY(-2px); filter: brightness(1.12); }
+    button.action:focus-visible, .grape:focus-visible { outline: 3px solid #fff0a8; outline-offset: 4px; }
+    button.primary {
+      border-color: transparent;
+      color: #352240;
+      background: linear-gradient(120deg, #fff0ad, #f3c95d);
+      box-shadow: 0 5px 22px rgb(238 190 84 / 20%);
+    }
+
+    .hint {
+      margin: 21px 0 0;
+      color: #9389a6;
+      font: .75rem Arial, sans-serif;
+    }
+
+    .confetti {
+      position: fixed;
+      z-index: 3;
+      top: -12px;
+      width: 8px;
+      height: 13px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: fall 2.8s linear forwards;
+    }
+
+    @keyframes twinkle {
+      from { opacity: .4; transform: scale(.8) rotate(0); }
+      to { opacity: 1; transform: scale(1.2) rotate(18deg); }
+    }
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), 105vh, 0) rotate(760deg); opacity: .25; }
+    }
+
+    @media (max-width: 420px) {
+      body { padding: 18px 12px; }
+      .card { min-height: 640px; padding-top: 32px; }
+      .glass-wrap { height: 245px; }
+      .glass { transform: scale(.9); }
+      button.action { padding: 0 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="brand">Una noche · doce deseos</p>
+    <section class="card" aria-labelledby="title">
+      <p class="eyebrow">12 uvas, 12 deseos</p>
+      <h1 id="title">¡Feliz año, Sofi!</h1>
+      <p class="counter" id="counter" aria-live="polite">DESEO 1 DE 12</p>
+      <nav class="progress" id="progress" aria-label="Elegir un deseo"></nav>
+
+      <div class="glass-wrap" aria-hidden="true">
+        <div class="glass">
+          <div class="bowl"><div class="drink"></div></div>
+          <div class="stem"></div>
+          <div class="base"></div>
+        </div>
+      </div>
+
+      <div class="message" aria-live="polite">
+        <p class="wish" id="wish">¡Feliz año, Sofi!</p>
+        <p class="wish-note" id="wish-note">Que este año te traiga salud, alegría y muchos motivos para sonreír.</p>
+      </div>
+
+      <div class="actions">
+        <button class="action primary" id="next" type="button">Ver los 12 deseos</button>
+        <button class="action" id="toast" type="button">Brindar de nuevo</button>
+      </div>
+      <p class="hint">Pide un deseo con cada uva ✨</p>
+    </section>
+  </main>
+
+  <script>
+    const wishes = [
+      ["¡Feliz año, Sofi!", "Que este año te traiga salud, alegría y muchos motivos para sonreír."],
+      ["Salud para ti", "Que tengas energía, bienestar y días llenos de calma."],
+      ["Tus aventuras", "Que descubras lugares nuevos y vivas experiencias increíbles."],
+      ["Tus sueños", "Que cada paso te acerque a todo lo que deseas."],
+      ["Muchas sonrisas", "Que nunca te falten momentos que te hagan reír."],
+      ["Mucho cariño", "Que te rodeen personas que te quieren y te cuidan."],
+      ["Paz para ti", "Que encuentres tranquilidad, confianza y tiempo para disfrutar."],
+      ["Nuevos comienzos", "Que cada oportunidad bonita te acerque a tus metas."],
+      ["Días inolvidables", "Que este año te deje recuerdos hermosos."],
+      ["Abrazos y alegría", "Que siempre encuentres apoyo, ternura y motivos para celebrar."],
+      ["Todo lo bonito", "Que la vida te sorprenda con momentos tan especiales como tú."],
+      ["¿Por nosotros?", "por un nuevo comienzo"]
+    ];
+
+    const counter = document.querySelector("#counter");
+    const wish = document.querySelector("#wish");
+    const note = document.querySelector("#wish-note");
+    const nextButton = document.querySelector("#next");
+    const progress = document.querySelector("#progress");
+    let current = 0;
+
+    wishes.forEach((_, index) => {
+      const grape = document.createElement("button");
+      grape.className = "grape";
+      grape.type = "button";
+      grape.setAttribute("aria-label", `Ver deseo ${index + 1}`);
+      grape.addEventListener("click", () => showWish(index));
+      progress.append(grape);
+    });
+
+    function showWish(index) {
+      current = index;
+      const [title, description] = wishes[current];
+      wish.innerHTML = title;
+      note.textContent = description;
+      counter.textContent = `DESEO ${current + 1} DE 12`;
+      nextButton.textContent = current === wishes.length - 1 ? "Ver el primer deseo" : "Siguiente uva";
+
+      [...progress.children].forEach((grape, grapeIndex) => {
+        grape.classList.toggle("active", grapeIndex === current);
+        grape.classList.toggle("eaten", grapeIndex < current);
+        if (grapeIndex === current) grape.setAttribute("aria-current", "step");
+        else grape.removeAttribute("aria-current");
+      });
+    }
+
+    function celebrate() {
+      const colors = ["#ff70b9", "#ffe39a", "#fff5db", "#c792ff"];
+      for (let i = 0; i < 75; i += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.setProperty("--drift", `${Math.random() * 160 - 80}px`);
+        piece.style.animationDelay = `${Math.random() * .7}s`;
+        document.body.append(piece);
+        piece.addEventListener("animationend", () => piece.remove(), { once: true });
+      }
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (current === wishes.length - 1) {
+        showWish(0);
+        celebrate();
+      } else {
+        showWish(current + 1);
+      }
+    });
+
+    document.querySelector("#toast").addEventListener("click", () => {
+      showWish(0);
+      celebrate();
+    });
+
+    showWish(0);
+  </script>
+</body>
+</html>
